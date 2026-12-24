@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风从草原过江来 · 像素风歌词动画</title>
+<style>
+  :root{--night:#10123a;--night2:#1b1d52;--gold:#ffd36a;--red:#e2463c;--cream:#fff4d8;--ink:#0b0d28;--teal:#5fe0d0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2a2b70 0%,var(--night) 55%,#070818 100%);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:22px 14px 36px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:960px}
+  header{text-align:center;margin-bottom:14px}
+  h1{font-size:clamp(22px,5vw,34px);color:var(--gold);text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--ink);letter-spacing:2px}
+  .sub{margin-top:8px;font-size:13px;color:#cfc9f0}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:6px;background:var(--cream);color:#1c1436;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(255,211,106,.75);font-weight:600}
+  .chip.d{background:var(--night2);color:var(--gold);border-color:rgba(255,211,106,.5);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .chip.r{background:var(--red);color:var(--cream);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .player{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.45),0 0 0 3px var(--ink);background:#05061a;margin-top:16px}
+  video{display:block;width:100%;aspect-ratio:16/9;background:#05061a}
+  .panel{margin-top:18px;background:rgba(27,29,82,.72);border:2px solid rgba(255,211,106,.35);border-radius:12px;padding:16px}
+  .panel h2{font-size:16px;color:var(--gold);margin-bottom:8px}
+  .panel p{font-size:13px;line-height:1.9;color:#d9d5f5}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-size:14px;color:var(--gold);font-weight:600}
+  .lyrics{margin-top:10px;display:grid;grid-template-columns:1fr;gap:6px;font-size:13px;line-height:1.7;color:#e6e2ff}
+  @media(min-width:720px){.lyrics{grid-template-columns:1fr 1fr}}
+  .lyrics span b{color:var(--teal);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+  footer{margin-top:22px;text-align:center;font-size:12px;color:#9b96c6;line-height:1.9;letter-spacing:.05em}
+  footer .sep{color:var(--gold);margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>风从草原过江来</h1>
+    <p class="sub">像素风歌词动画 · 十五位喜羊羊系列伙伴 · 一路走进南昌城</p>
+    <div class="chips">
+      <span class="chip">03:00 成片</span>
+      <span class="chip d">1280×720 · 30fps</span>
+      <span class="chip r">38 句歌词逐句演出</span>
+      <span class="chip d">1梦0 · 像素动画</span>
+      <span class="chip">纯代码逐帧绘制</span>
+    </div>
+  </header>
+
+  <div class="player">
+    <video id="mv" controls playsinline preload="metadata"
+      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E7NLbAec2ojuLhxQzqNcZh7bnEg"></video>
+  </div>
+
+  <section class="panel">
+    <h2>这一版里有什么</h2>
+    <p>喜羊羊、美羊羊、懒羊羊、沸羊羊、暖羊羊、慢羊羊、灰太狼、红太狼、小灰灰担当主角，蕉太狼、潇洒哥、黑大帅、包包大人、泰哥、扁嘴伦六位伙伴作为背景角色在各场景客串；恰噶鸭、汉服小姐姐轮番登场。角色全部由纯 Python 代码逐像素绑骨绘制，配合 640×360 硬像素场景、38 句逐句同步字幕，带你从青青草原一路逛到八一广场、大士院、万寿宫、秋水广场、滕王阁、绳金塔、南昌之星、双子塔和南昌西站。全片没有一张 AI 生图素材。</p>
+  </section>
+
+  <details class="panel">
+    <summary>展开查看 38 句歌词</summary>
+    <div class="lyrics">
+      <span><b>01</b>喜羊羊的铃铛 从草原响到八一广场</span>
+      <span><b>02</b>先辈打响第一枪 换来今天的书声琅琅</span>
+      <span><b>03</b>懒羊羊躺平大士院 左手拌粉右手汤</span>
+      <span><b>04</b>冰淇淋的发型 沾了瓦罐汤的香</span>
+      <span><b>05</b>美羊羊的蝴蝶结 映着万寿宫的花墙</span>
+      <span><b>06</b>汉服小姐姐排队合影 比谁更漂亮</span>
+      <span><b>07</b>沸羊羊沿着赣江 晨跑到秋水广场</span>
+      <span><b>08</b>喷泉冲上天 给他伴舞一行行</span>
+      <span><b>09</b>喜羊羊啊喜羊洋 咩</span>
+      <span><b>10</b>草原的风 一路吹到赣江</span>
+      <span><b>11</b>拌粉三块五 瓦罐一盅汤</span>
+      <span><b>12</b>恰噶恰噶 我的家乡南昌</span>
+      <span><b>13</b>喜气洋洋啊绵绵吉祥</span>
+      <span><b>14</b>滕王阁灯笼 照亮落霞孤鹜的翅膀</span>
+      <span><b>15</b>摩天轮转一圈 许个愿望</span>
+      <span><b>16</b>新年每个人 都恰噶得漂漂亮亮</span>
+      <span><b>17</b>慢羊羊登上滕王阁 扶着眼镜念文章</span>
+      <span><b>18</b>落霞与孤鹜齐飞 村长背得最响</span>
+      <span><b>19</b>灰太狼坐南昌之星 一百六十米的高空心慌</span>
+      <span><b>20</b>落成那年世界第一高 伦敦之眼都往后让</span>
+      <span><b>21</b>我一定会回来的 喊得比彩灯还亮</span>
+      <span><b>22</b>红太狼逛绳金塔夜市 平底锅今天只用来装</span>
+      <span><b>23</b>给老公打包的炒粉 辣得他眼泪汪汪</span>
+      <span><b>24</b>恰噶鸭按一下肚皮 方言夸你棒</span>
+      <span><b>25</b>鄂了赣饭真湘 高铁一小时串场</span>
+      <span><b>26</b>双子塔的灯光秀 写下英雄城新篇章</span>
+      <span><b>27</b>灰太狼说这一次 不抓羊</span>
+      <span><b>28</b>抢到除夕的票 回南昌</span>
+      <span><b>29</b>狼堡的灯 换成滕王阁的光</span>
+      <span><b>30</b>二十年的倔强 原来是回家的方向</span>
+      <span><b>31</b>喜羊羊啊喜羊洋 咩</span>
+      <span><b>32</b>草原的风 一路吹到赣江</span>
+      <span><b>33</b>拌粉三块五 瓦罐一盅汤</span>
+      <span><b>34</b>恰噶恰噶 我的家乡南昌</span>
+      <span><b>35</b>喜气洋洋啊绵绵吉祥</span>
+      <span><b>36</b>滕王阁灯笼 照亮落霞孤鹜的翅膀</span>
+      <span><b>37</b>摩天轮转一圈 许个愿望</span>
+      <span><b>38</b>新年每个人 都恰噶得漂漂亮亮</span>
+    </div>
+  </details>
+
+  <footer>
+    风从草原过江来 <span class="sep">◆</span> 新年快乐 · 恰噶南昌 <span class="sep">◆</span> 2026
+    <br>纯代码像素绘制 / 像素风歌词动画 · 1梦0
+  </footer>
+</div>
+</body>
+</html>
