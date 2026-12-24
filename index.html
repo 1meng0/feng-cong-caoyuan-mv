@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>风从草原过江来 · 像素风歌词动画</title>
 <style>
-  :root{--night:#10123a;--night2:#1b1d52;--gold:#ffd36a;--red:#e2463c;--cream:#fff4d8;--ink:#0b0d28;--teal:#5fe0d0}
+  :root{--night:#10123a;--gold:#ffd36a;--red:#e2463c;--cream:#fff4d8;--ink:#0b0d28;--teal:#5fe0d0}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2a2b70 0%,var(--night) 55%,#070818 100%);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:22px 14px 36px;display:flex;justify-content:center}
   .wrap{width:100%;max-width:960px}
@@ -14,9 +14,9 @@
   .sub{margin-top:8px;font-size:13px;color:#cfc9f0}
   .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
   .chip{font-size:12px;padding:5px 11px;border-radius:6px;background:var(--cream);color:#1c1436;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(255,211,106,.75);font-weight:600}
-  .chip.d{background:var(--night2);color:var(--gold);border-color:rgba(255,211,106,.5);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+  .chip.d{background:#1b1d52;color:var(--gold);border-color:rgba(255,211,106,.5);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
   .chip.r{background:var(--red);color:var(--cream);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
-  .player{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.45),0 0 0 3px var(--ink);background:#05061a;margin-top:16px}
+  .player{border-radius:14px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.45),0 0 0 3px var(--ink);background:#05061a;margin-top:16px}
   video{display:block;width:100%;aspect-ratio:16/9;background:#05061a}
   .panel{margin-top:18px;background:rgba(27,29,82,.72);border:2px solid rgba(255,211,106,.35);border-radius:12px;padding:16px}
   .panel h2{font-size:16px;color:var(--gold);margin-bottom:8px}
@@ -34,7 +34,7 @@
 <div class="wrap">
   <header>
     <h1>风从草原过江来</h1>
-    <p class="sub">像素风歌词动画 · 十五位喜羊羊系列伙伴 · 一路走进南昌城</p>
+    <p class="sub">像素风歌词动画 · 羊村九位伙伴 · 一路走进南昌城</p>
     <div class="chips">
       <span class="chip">03:00 成片</span>
       <span class="chip d">1280×720 · 30fps</span>
@@ -43,17 +43,14 @@
       <span class="chip">纯代码逐帧绘制</span>
     </div>
   </header>
-
   <div class="player">
     <video id="mv" controls playsinline preload="metadata"
-      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E7NLbAec2ojuLhxQzqNcZh7bnEg"></video>
+      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jn1TbjKABoXd8CxyUrvcv50Mnkb"></video>
   </div>
-
   <section class="panel">
     <h2>这一版里有什么</h2>
-    <p>喜羊羊、美羊羊、懒羊羊、沸羊羊、暖羊羊、慢羊羊、灰太狼、红太狼、小灰灰担当主角，蕉太狼、潇洒哥、黑大帅、包包大人、泰哥、扁嘴伦六位伙伴作为背景角色在各场景客串；恰噶鸭、汉服小姐姐轮番登场。角色全部由纯 Python 代码逐像素绑骨绘制，配合 640×360 硬像素场景、38 句逐句同步字幕，带你从青青草原一路逛到八一广场、大士院、万寿宫、秋水广场、滕王阁、绳金塔、南昌之星、双子塔和南昌西站。全片没有一张 AI 生图素材。</p>
+    <p>喜羊羊、美羊羊、懒羊羊、沸羊羊、暖羊羊、慢羊羊、灰太狼、红太狼、小灰灰九位羊村伙伴全员登场，动作与表情均按《羊村像素动画工坊》逐帧导出；场景采用《南昌像素场景库》19 景全套 Canvas 场景——青青草原、八一纪念塔、大士院、万寿宫、赣江晨跑、秋水广场音乐喷泉、滕王阁、落霞、南昌之星、绳金塔、夜市、双子塔灯光秀、伦敦眼、狼堡、八一大桥、星空缆车、滕王阁观景台、喷泉与灯笼巷，19 景全部入片、无对应场景的歌词保留原场景。配合 640×360 硬像素场景缩放与 38 句逐句同步字幕，从青青草原一路逛到南昌城。全片没有一张 AI 生图素材。</p>
   </section>
-
   <details class="panel">
     <summary>展开查看 38 句歌词</summary>
     <div class="lyrics">
@@ -97,7 +94,6 @@
       <span><b>38</b>新年每个人 都恰噶得漂漂亮亮</span>
     </div>
   </details>
-
   <footer>
     风从草原过江来 <span class="sep">◆</span> 新年快乐 · 恰噶南昌 <span class="sep">◆</span> 2026
     <br>纯代码像素绘制 / 像素风歌词动画 · 1梦0
