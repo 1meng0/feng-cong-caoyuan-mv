@@ -2,102 +2,374 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>风从草原过江来 · 像素风歌词动画</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>风从草原过江来 · 像素动画播放页</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@600;900&display=swap">
 <style>
-  :root{--night:#10123a;--gold:#ffd36a;--red:#e2463c;--cream:#fff4d8;--ink:#0b0d28;--teal:#5fe0d0}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2a2b70 0%,var(--night) 55%,#070818 100%);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:22px 14px 36px;display:flex;justify-content:center}
-  .wrap{width:100%;max-width:960px}
-  header{text-align:center;margin-bottom:14px}
-  h1{font-size:clamp(22px,5vw,34px);color:var(--gold);text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--ink);letter-spacing:2px}
-  .sub{margin-top:8px;font-size:13px;color:#cfc9f0}
-  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-  .chip{font-size:12px;padding:5px 11px;border-radius:6px;background:var(--cream);color:#1c1436;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(255,211,106,.75);font-weight:600}
-  .chip.d{background:#1b1d52;color:var(--gold);border-color:rgba(255,211,106,.5);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
-  .chip.r{background:var(--red);color:var(--cream);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
-  .player{border-radius:14px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.45),0 0 0 3px var(--ink);background:#05061a;margin-top:16px}
-  video{display:block;width:100%;aspect-ratio:16/9;background:#05061a}
-  .panel{margin-top:18px;background:rgba(27,29,82,.72);border:2px solid rgba(255,211,106,.35);border-radius:12px;padding:16px}
-  .panel h2{font-size:16px;color:var(--gold);margin-bottom:8px}
-  .panel p{font-size:13px;line-height:1.9;color:#d9d5f5}
-  details{margin-top:14px}
-  summary{cursor:pointer;font-size:14px;color:var(--gold);font-weight:600}
-  .lyrics{margin-top:10px;display:grid;grid-template-columns:1fr;gap:6px;font-size:13px;line-height:1.7;color:#e6e2ff}
-  @media(min-width:720px){.lyrics{grid-template-columns:1fr 1fr}}
-  .lyrics span b{color:var(--teal);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
-  footer{margin-top:22px;text-align:center;font-size:12px;color:#9b96c6;line-height:1.9;letter-spacing:.05em}
-  footer .sep{color:var(--gold);margin:0 8px}
+:root{
+  --night:#0d0f2e; --night2:#171a46; --night3:#23275c;
+  --gold:#ffd36a; --gold2:#ffb23e; --red:#d6453d; --red2:#a82e2c;
+  --cream:#fff4d8; --pink:#ff9bbd; --teal:#6fe0e8; --ink:#080a20;
+  --line:rgba(255,211,106,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--cream);
+  font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(214,69,61,.30), transparent 62%),
+    radial-gradient(760px 420px at 92% 4%, rgba(111,224,232,.16), transparent 60%),
+    linear-gradient(180deg,#0b0d28 0%,#12143a 46%,#0d0f2e 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 68% 12%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 8%, #bfefff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 34%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 54% 28%, #fff 50%, transparent 51%);
+  background-size:520px 300px;
+}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 18px 56px}
+
+/* ---------- top nav ---------- */
+.nav{display:flex; align-items:center; justify-content:space-between; padding:18px 2px 6px; font-size:13px; letter-spacing:.08em}
+.brand{display:flex; align-items:center; gap:10px; color:var(--gold); font-weight:600}
+.pix{width:14px; height:14px; background:var(--red); box-shadow:4px 4px 0 var(--gold), -4px 4px 0 var(--gold), 4px -4px 0 var(--gold), -4px -4px 0 var(--gold); transform:scale(.7)}
+.nav .tag{padding:5px 12px; border:1px solid var(--line); border-radius:999px; color:#d8d3f2; background:rgba(13,15,46,.55)}
+
+/* ---------- hero ---------- */
+.hero{position:relative; padding:26px 0 18px; text-align:center}
+.hero .kicker{display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-size:12.5px; letter-spacing:.14em; color:var(--gold); background:rgba(214,69,61,.22); border:1px solid rgba(255,211,106,.42)}
+.hero h1{
+  margin:14px 0 6px; font-family:"ZCOOL KuaiLe","Noto Serif SC",serif; font-weight:400;
+  font-size:clamp(38px,7vw,72px); line-height:1.1; letter-spacing:.04em; color:var(--gold);
+  text-shadow:0 3px 0 #b5541f, 0 6px 0 #5a1620, 0 12px 28px rgba(0,0,0,.5);
+}
+.hero .sub{font-size:clamp(14px,2vw,18px); color:#e8e2ff; letter-spacing:.16em; margin:8px 0 0}
+.hero .sub b{color:var(--pink); font-weight:600}
+.meta-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+.chip{font-size:12px; padding:5px 11px; border-radius:6px; color:#1c1436; background:var(--cream); border:2px solid #0b0d28; box-shadow:3px 3px 0 rgba(255,211,106,.75); font-weight:600}
+.chip.dark{background:var(--night2); color:var(--gold); border-color:rgba(255,211,106,.5); box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.chip.red{background:var(--red); color:#fff4d8; box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+
+/* ---------- layout ---------- */
+.grid{display:grid; grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr); gap:20px; margin-top:22px; align-items:start}
+.panel{background:linear-gradient(180deg, rgba(26,29,74,.92), rgba(15,17,48,.94)); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 46px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.03)}
+
+/* ---------- player ---------- */
+.player{padding:12px}
+.screen{position:relative; border-radius:10px; overflow:hidden; background:#05061a; border:2px solid #05061a; box-shadow:0 0 0 2px rgba(255,211,106,.35), 0 12px 30px rgba(0,0,0,.45)}
+.screen video{display:block; width:100%; aspect-ratio:16/9; background:#05061a}
+.screen .scan{position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); mix-blend-mode:overlay; opacity:.55}
+.screen .corner{position:absolute; width:14px; height:14px; border:2px solid var(--gold); pointer-events:none; opacity:.9}
+.screen .c1{left:8px; top:8px; border-right:0; border-bottom:0}
+.screen .c2{right:8px; top:8px; border-left:0; border-bottom:0}
+.screen .c3{left:8px; bottom:8px; border-right:0; border-top:0}
+.screen .c4{right:8px; bottom:8px; border-left:0; border-top:0}
+.bigplay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:0; cursor:pointer; background:radial-gradient(ellipse at center, rgba(8,10,32,.38), rgba(8,10,32,.72)); color:var(--cream); transition:opacity .25s}
+.bigplay.hide{opacity:0; pointer-events:none}
+.bigplay .btn{width:76px; height:76px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px var(--cream), 0 0 0 8px rgba(255,211,106,.85), 0 10px 26px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; transition:transform .15s}
+.bigplay:hover .btn{transform:scale(1.06)}
+.bigplay .btn i{display:block; width:0; height:0; border-left:24px solid var(--cream); border-top:14px solid transparent; border-bottom:14px solid transparent; margin-left:6px}
+.bigplay .txt{font-family:"ZCOOL KuaiLe",sans-serif; font-size:20px; letter-spacing:.14em; text-shadow:0 2px 0 var(--ink)}
+.bigplay .tip{font-size:12px; color:#d7d2f4; letter-spacing:.12em}
+
+.nowbar{display:flex; gap:12px; align-items:center; margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(8,10,32,.62); border:1px dashed rgba(255,211,106,.34)}
+.nowbar .idx{flex:0 0 auto; min-width:74px; text-align:center; font-size:11.5px; letter-spacing:.08em; padding:5px 8px; border-radius:6px; color:#2a1a14; background:var(--gold); font-weight:700}
+.nowbar .line{font-size:clamp(14px,1.8vw,18px); color:#fff; letter-spacing:.06em; line-height:1.4}
+.jumps{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.jumps button, .lybtn{
+  font:inherit; cursor:pointer; color:var(--cream); background:rgba(35,39,92,.9); border:1px solid rgba(255,211,106,.34); border-radius:8px; transition:all .15s;
+}
+.jumps button{padding:7px 11px; font-size:12.5px; letter-spacing:.04em}
+.jumps button:hover{background:var(--red); border-color:var(--gold); color:#fff}
+.jumps button span{color:var(--gold); font-variant-numeric:tabular-nums; margin-right:5px}
+
+/* ---------- lyrics ---------- */
+.lyrics{padding:14px 12px 12px 14px; display:flex; flex-direction:column; max-height:720px}
+.lyrics h2, .panel h2{font-family:"ZCOOL KuaiLe","Noto Serif SC",serif; font-weight:400; font-size:21px; margin:2px 4px 10px; color:var(--gold); letter-spacing:.08em; display:flex; align-items:center; gap:8px}
+.lyrics h2 small{font-family:"Noto Serif SC",serif; font-weight:600; font-size:11.5px; color:#bfb9e0; letter-spacing:.08em; margin-left:auto}
+.lylist{position:relative; overflow-y:auto; padding:2px 6px 6px 2px; scrollbar-width:thin; scrollbar-color:rgba(255,211,106,.45) transparent}
+.lylist::-webkit-scrollbar{width:6px}
+.lylist::-webkit-scrollbar-thumb{background:rgba(255,211,106,.4); border-radius:6px}
+.ly{display:flex; align-items:flex-start; gap:10px; padding:7px 9px; border-radius:8px; cursor:pointer; border-left:3px solid transparent; margin-bottom:2px; transition:background .15s, border-color .15s}
+.ly:hover{background:rgba(255,255,255,.06)}
+.ly .t{flex:0 0 46px; font-size:12px; color:#a6a2cc; font-variant-numeric:tabular-nums; padding-top:2px}
+.ly .n{flex:0 0 26px; font-size:11px; color:#8985b4; text-align:right; padding-top:3px; font-variant-numeric:tabular-nums}
+.ly .x{font-size:14px; line-height:1.55; color:#e6e1ff; letter-spacing:.03em}
+.ly.intro .x{color:#b9b3dd}
+.ly.active{background:linear-gradient(90deg, rgba(214,69,61,.36), rgba(214,69,61,.06)); border-left-color:var(--gold)}
+.ly.active .x{color:#fff; font-weight:600}
+.ly.active .t, .ly.active .n{color:var(--gold)}
+
+/* ---------- info cards ---------- */
+.side{display:flex; flex-direction:column; gap:16px}
+.cards{padding:14px 14px 8px}
+.card{display:flex; gap:12px; padding:10px 4px 12px; border-bottom:1px dashed rgba(255,255,255,.1)}
+.card:last-child{border-bottom:0}
+.card .ic{flex:0 0 38px; height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-family:"ZCOOL KuaiLe",sans-serif; font-size:18px; color:#1b1430; background:var(--gold); box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.card:nth-child(2) .ic{background:var(--pink)}
+.card:nth-child(3) .ic{background:var(--teal)}
+.card:nth-child(4) .ic{background:#ffb27a}
+.card:nth-child(5) .ic{background:#b8f08a}
+.card h3{margin:0 0 4px; font-size:14.5px; color:#fff; font-weight:700; letter-spacing:.04em}
+.card p{margin:0; font-size:12.5px; line-height:1.65; color:#c9c4ec}
+
+.steps{padding:14px}
+.steps ol{margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:8px}
+.steps li{counter-increment:s; display:flex; gap:10px; align-items:flex-start; font-size:12.5px; line-height:1.6; color:#d6d1f5}
+.steps li::before{content:counter(s,decimal-leading-zero); flex:0 0 26px; height:22px; border-radius:6px; background:var(--night3); border:1px solid var(--line); color:var(--gold); font-size:11px; display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums; margin-top:1px}
+.steps code, .card code{color:var(--gold); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; background:rgba(8,10,32,.6); padding:1px 5px; border-radius:4px}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px; text-align:center; font-size:12px; color:#9b96c6; line-height:1.9; letter-spacing:.05em}
+footer .sep{color:var(--gold); margin:0 8px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .lyrics{max-height:420px}
+  .hero{padding-top:16px}
+  .screen .corner{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 12px 40px}
+  .player{padding:8px}
+  .nowbar{flex-direction:column; align-items:flex-start; gap:6px}
+  .ly .n{display:none}
+  .jumps button{padding:6px 9px; font-size:12px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+
+  <!-- ===== 顶栏 ===== -->
+  <div class="nav">
+    <div class="brand"><span class="pix"></span>1梦0 · 像素动画放映室</div>
+    <div class="tag">南昌 · 2027 新年</div>
+  </div>
+
+  <!-- ===== 标题区 ===== -->
+  <header class="hero">
+    <div class="kicker">2027 羊年新春 · 草原风吹到赣江</div>
     <h1>风从草原过江来</h1>
-    <p class="sub">像素风歌词动画 · 羊村九位伙伴 · 一路走进南昌城</p>
-    <div class="chips">
+    <p class="sub">像素风歌词动画 <b>·</b> 九位羊村伙伴 <b>·</b> 一路走进南昌城</p>
+    <div class="meta-chips">
       <span class="chip">03:00 成片</span>
-      <span class="chip d">1280×720 · 30fps</span>
-      <span class="chip r">38 句歌词逐句演出</span>
-      <span class="chip d">1梦0 · 像素动画</span>
+      <span class="chip dark">1280×720 · 30fps</span>
+      <span class="chip red">38 句歌词逐句演出</span>
+      <span class="chip dark">1梦0 · 像素动画</span>
       <span class="chip">纯代码逐帧绘制</span>
     </div>
   </header>
-  <div class="player">
-    <video id="mv" controls playsinline preload="metadata"
-      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YlGAbVARio3qunxDD0McDEG5nmb"></video>
-  </div>
-  <section class="panel">
-    <h2>这一版里有什么</h2>
-    <p>喜羊羊、美羊羊、懒羊羊、沸羊羊、暖羊羊、慢羊羊、灰太狼、红太狼、小灰灰九位羊村伙伴全员登场，动作与表情均按《羊村像素动画工坊》逐帧导出；场景采用《南昌像素场景库》19 景全套 Canvas 场景——青青草原、八一纪念塔、大士院、万寿宫、赣江晨跑、秋水广场音乐喷泉、滕王阁、落霞、南昌之星、绳金塔、夜市、双子塔灯光秀、伦敦眼、狼堡、八一大桥、星空缆车、滕王阁观景台、喷泉与灯笼巷，19 景全部入片、无对应场景的歌词保留原场景。配合 640×360 硬像素场景缩放与 38 句逐句同步字幕，从青青草原一路逛到南昌城。全片没有一张 AI 生图素材。</p>
-  </section>
-  <details class="panel">
-    <summary>展开查看 38 句歌词</summary>
-    <div class="lyrics">
-      <span><b>01</b>喜羊羊的铃铛 从草原响到八一广场</span>
-      <span><b>02</b>先辈打响第一枪 换来今天的书声琅琅</span>
-      <span><b>03</b>懒羊羊躺平大士院 左手拌粉右手汤</span>
-      <span><b>04</b>冰淇淋的发型 沾了瓦罐汤的香</span>
-      <span><b>05</b>美羊羊的蝴蝶结 映着万寿宫的花墙</span>
-      <span><b>06</b>汉服小姐姐排队合影 比谁更漂亮</span>
-      <span><b>07</b>沸羊羊沿着赣江 晨跑到秋水广场</span>
-      <span><b>08</b>喷泉冲上天 给他伴舞一行行</span>
-      <span><b>09</b>喜羊羊啊喜羊洋 咩</span>
-      <span><b>10</b>草原的风 一路吹到赣江</span>
-      <span><b>11</b>拌粉三块五 瓦罐一盅汤</span>
-      <span><b>12</b>恰噶恰噶 我的家乡南昌</span>
-      <span><b>13</b>喜气洋洋啊绵绵吉祥</span>
-      <span><b>14</b>滕王阁灯笼 照亮落霞孤鹜的翅膀</span>
-      <span><b>15</b>摩天轮转一圈 许个愿望</span>
-      <span><b>16</b>新年每个人 都恰噶得漂漂亮亮</span>
-      <span><b>17</b>慢羊羊登上滕王阁 扶着眼镜念文章</span>
-      <span><b>18</b>落霞与孤鹜齐飞 村长背得最响</span>
-      <span><b>19</b>灰太狼坐南昌之星 一百六十米的高空心慌</span>
-      <span><b>20</b>落成那年世界第一高 伦敦之眼都往后让</span>
-      <span><b>21</b>我一定会回来的 喊得比彩灯还亮</span>
-      <span><b>22</b>红太狼逛绳金塔夜市 平底锅今天只用来装</span>
-      <span><b>23</b>给老公打包的炒粉 辣得他眼泪汪汪</span>
-      <span><b>24</b>恰噶鸭按一下肚皮 方言夸你棒</span>
-      <span><b>25</b>鄂了赣饭真湘 高铁一小时串场</span>
-      <span><b>26</b>双子塔的灯光秀 写下英雄城新篇章</span>
-      <span><b>27</b>灰太狼说这一次 不抓羊</span>
-      <span><b>28</b>抢到除夕的票 回南昌</span>
-      <span><b>29</b>狼堡的灯 换成滕王阁的光</span>
-      <span><b>30</b>二十年的倔强 原来是回家的方向</span>
-      <span><b>31</b>喜羊羊啊喜羊洋 咩</span>
-      <span><b>32</b>草原的风 一路吹到赣江</span>
-      <span><b>33</b>拌粉三块五 瓦罐一盅汤</span>
-      <span><b>34</b>恰噶恰噶 我的家乡南昌</span>
-      <span><b>35</b>喜气洋洋啊绵绵吉祥</span>
-      <span><b>36</b>滕王阁灯笼 照亮落霞孤鹜的翅膀</span>
-      <span><b>37</b>摩天轮转一圈 许个愿望</span>
-      <span><b>38</b>新年每个人 都恰噶得漂漂亮亮</span>
+
+  <!-- ===== 播放器 + 歌词 ===== -->
+  <main class="grid">
+    <section class="panel player">
+      <div class="screen">
+        <video id="mv" controls playsinline preload="metadata"
+               src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ACrRbWkeWoxbxdxv5hTcweGPnAf"></video>
+        <div class="scan"></div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <button class="bigplay" id="bigplay" aria-label="播放视频">
+          <span class="btn"><i></i></span>
+          <span class="txt">点击播放成片</span>
+          <span class="tip">建议开启声音 · 跟歌词一起唱</span>
+        </button>
+      </div>
+
+      <div class="nowbar">
+        <span class="idx" id="nowIdx">前奏</span>
+        <span class="line" id="nowLine">♪ 前奏 · 2027 羊年大吉 新春草原</span>
+      </div>
+
+      <div class="jumps" id="jumps">
+        <button data-t="0"><span>00:00</span>开场</button>
+        <button data-t="16.6"><span>00:16</span>主歌</button>
+        <button data-t="49.0"><span>00:49</span>副歌</button>
+        <button data-t="93.4"><span>01:33</span>地标巡礼</button>
+        <button data-t="129.4"><span>02:09</span>再唱</button>
+        <button data-t="156.6"><span>02:37</span>终章</button>
+      </div>
+    </section>
+
+    <aside class="panel lyrics">
+      <h2>歌词本 <small>点一句直接跳过去</small></h2>
+      <div class="lylist" id="lylist"></div>
+    </aside>
+  </main>
+
+  <!-- ===== 创作信息 ===== -->
+  <section class="grid" style="margin-top:18px">
+    <div class="panel cards">
+      <h2>这一版里有什么</h2>
+      <div class="card">
+        <div class="ic">羊</div>
+        <div><h3>九位羊村伙伴 · 像素逐帧还原</h3>
+        <p>喜羊羊、美羊羊、懒羊羊、沸羊羊、暖羊羊、慢羊羊、灰太狼、红太狼、小灰灰全员登场，按《羊村像素动画工坊》素材逐帧还原，18 组动作、12 种表情；2027 新春草原开场加舞龙、灯笼与拜年舞，喷泉镜头沸羊羊被水柱冲上天，终章三幕九人两排编舞。</p></div>
+      </div>
+      <div class="card">
+        <div class="ic">塔</div>
+        <div><h3>南昌地标 · 像素实景</h3>
+        <p>19 景全部入片：新春草原、八一广场、大士院、万寿宫、赣江步道、秋水广场音乐喷泉、滕王阁、滕王阁观景台、南昌之星、绳金塔夜市、双子塔灯光秀、伦敦眼、狼堡、八一大桥、星空缆车、灯笼巷——角色落脚统一加前景石台、步道、栏杆与座椅，不再悬空。</p></div>
+      </div>
+      <div class="card">
+        <div class="ic">帧</div>
+        <div><h3>5401 帧 · 纯 Python 逐帧绘制</h3>
+        <p>Python + Pillow 在 <code>640×360</code> 逻辑画布上作画，最近邻放大 2 倍到 1280×720，再与 44.1kHz 原曲合成 MP4。全片没有一张 AI 生图素材。</p></div>
+      </div>
+      <div class="card">
+        <div class="ic">字</div>
+        <div><h3>逐句对齐 · 原曲字幕</h3>
+        <p>38 句歌词的切换时间逐句量自原视频，字幕条、顶部歌名栏、每句专属场景硬切同步；终章 23 秒里一口气走完群舞、双子塔烟火、全家福和片尾卡。</p></div>
+      </div>
     </div>
-  </details>
+
+    <div class="panel steps">
+      <h2>制作流程</h2>
+      <ol>
+        <li>抽帧＋转写原视频，量出 38 句歌词与 0–16.6 秒前奏的精确时间点。</li>
+        <li>接入《羊村像素动画工坊》绑骨库，烘焙 9 位角色 × 152 姿态组合共 1377 张 128×160 透明精灵，并计算手部锚点让道具跟手。</li>
+        <li>为每句歌词单独搭景：地标、道具、角色走位和动作都写进 <code>new_lines.py</code>，前景统一加石台、步道、栏杆与座椅。</li>
+        <li><code>render.py</code> 逐帧绘制、叠加字幕与淡入，通过管道送进 ffmpeg 编码并合上原曲。</li>
+        <li>抽帧复核 39 场画面，输出 MP4、可重跑的 Python 工程和这个在线播放页。</li>
+      </ol>
+    </div>
+  </section>
+
   <footer>
     风从草原过江来 <span class="sep">◆</span> 新年快乐 · 恰噶南昌 <span class="sep">◆</span> 2027
     <br>纯代码像素绘制 / 像素风歌词动画 · 1梦0
   </footer>
 </div>
+
+<script>
+/* ===== 歌词时间轴（秒 → 文本），与 timeline.py 一致 ===== */
+const LYRICS = [
+  {t:0,     txt:"♪ 前奏 · 2027 羊年大吉 新春草原", intro:true},
+  {t:16.6,  txt:"喜羊羊的铃铛 从草原响到八一广场"},
+  {t:21.4,  txt:"先辈打响第一枪 换来今天的书声琅琅"},
+  {t:25.2,  txt:"懒羊羊躺平大士院 左手拌粉右手汤"},
+  {t:30.0,  txt:"冰淇淋的发型 沾了瓦罐汤的香"},
+  {t:33.4,  txt:"美羊羊的蝴蝶结 映着万寿宫的花墙"},
+  {t:37.6,  txt:"汉服小姐姐排队合影 比谁更漂亮"},
+  {t:41.2,  txt:"沸羊羊沿着赣江 晨跑到秋水广场"},
+  {t:45.8,  txt:"喷泉冲上天 给他伴舞一行行"},
+  {t:49.0,  txt:"喜羊羊啊喜羊洋 咩"},
+  {t:53.2,  txt:"草原的风 一路吹到赣江"},
+  {t:57.0,  txt:"拌粉三块五 瓦罐一盅汤"},
+  {t:61.2,  txt:"恰噶恰噶 我的家乡南昌"},
+  {t:65.2,  txt:"喜气洋洋啊绵绵吉祥"},
+  {t:68.8,  txt:"滕王阁灯笼 照亮落霞孤鹜的翅膀"},
+  {t:73.2,  txt:"摩天轮转一圈 许个愿望"},
+  {t:76.6,  txt:"新年每个人 都恰噶得漂漂亮亮"},
+  {t:79.8,  txt:"慢羊羊登上滕王阁 扶着眼镜念文章"},
+  {t:85.4,  txt:"落霞与孤鹜齐飞 村长背得最响"},
+  {t:89.2,  txt:"灰太狼坐南昌之星 一百六十米的高空心慌"},
+  {t:93.4,  txt:"落成那年世界第一高 伦敦之眼都往后让"},
+  {t:97.4,  txt:"我一定会回来的 喊得比彩灯还亮"},
+  {t:101.4, txt:"红太狼逛绳金塔夜市 平底锅今天只用来装"},
+  {t:105.4, txt:"给老公打包的炒粉 辣得他眼泪汪汪"},
+  {t:109.5, txt:"恰噶鸭按一下肚皮 方言夸你棒"},
+  {t:113.4, txt:"鄂了赣饭真湘 高铁一小时串场"},
+  {t:117.4, txt:"双子塔的灯光秀 写下英雄城新篇章"},
+  {t:121.4, txt:"灰太狼说这一次 不抓羊"},
+  {t:123.4, txt:"抢到除夕的票 回南昌"},
+  {t:125.4, txt:"狼堡的灯 换成滕王阁的光"},
+  {t:127.4, txt:"二十年的倔强 原来是回家的方向"},
+  {t:129.4, txt:"喜羊羊啊喜羊洋 咩"},
+  {t:133.4, txt:"草原的风 一路吹到赣江"},
+  {t:137.0, txt:"拌粉三块五 瓦罐一盅汤"},
+  {t:141.4, txt:"恰噶恰噶 我的家乡南昌"},
+  {t:145.4, txt:"喜气洋洋啊绵绵吉祥"},
+  {t:149.0, txt:"滕王阁灯笼 照亮落霞孤鹜的翅膀"},
+  {t:153.4, txt:"摩天轮转一圈 许个愿望"},
+  {t:156.6, txt:"新年每个人 都恰噶得漂漂亮亮"}
+];
+
+const mv = document.getElementById('mv');
+const bigplay = document.getElementById('bigplay');
+const lylist = document.getElementById('lylist');
+const nowIdx = document.getElementById('nowIdx');
+const nowLine = document.getElementById('nowLine');
+
+function fmt(s){
+  s = Math.max(0, Math.floor(s));
+  return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+
+/* ===== 渲染歌词列表 ===== */
+const items = [];
+LYRICS.forEach((ly, i) => {
+  const el = document.createElement('div');
+  el.className = 'ly' + (ly.intro ? ' intro' : '');
+  const num = ly.intro ? '♪' : String(i).padStart(2,'0');
+  el.innerHTML = '<span class="t">' + fmt(ly.t) + '</span><span class="n">' + num + '</span><span class="x"></span>';
+  el.querySelector('.x').textContent = ly.txt;
+  el.addEventListener('click', () => {
+    mv.currentTime = Math.min(ly.t + 0.12, 179.9);
+    mv.play();
+  });
+  lylist.appendChild(el);
+  items.push(el);
+});
+
+/* ===== 当前句高亮 ===== */
+let active = -1;
+function setActive(i){
+  if(i === active) return;
+  active = i;
+  items.forEach((el, k) => el.classList.toggle('active', k === i));
+  const ly = LYRICS[i];
+  nowIdx.textContent = i === 0 ? '前奏' : '第 ' + String(i).padStart(2,'0') + ' 句';
+  nowLine.textContent = ly.txt;
+  const el = items[i];
+  const target = el.offsetTop - lylist.clientHeight * 0.42;
+  lylist.scrollTo({top: Math.max(0, target), behavior: 'smooth'});
+}
+function tick(){
+  const t = mv.currentTime || 0;
+  let idx = 0;
+  for(let i = LYRICS.length - 1; i >= 0; i--){
+    if(t >= LYRICS[i].t){ idx = i; break; }
+  }
+  setActive(idx);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ===== 播放按钮 ===== */
+bigplay.addEventListener('click', () => {
+  mv.play();
+});
+mv.addEventListener('play', () => bigplay.classList.add('hide'));
+mv.addEventListener('pause', () => {
+  if(!mv.ended && mv.currentTime === 0) bigplay.classList.remove('hide');
+});
+mv.addEventListener('ended', () => bigplay.classList.remove('hide'));
+
+/* ===== 分段跳转 ===== */
+document.getElementById('jumps').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-t]');
+  if(!btn) return;
+  mv.currentTime = parseFloat(btn.dataset.t) + 0.08;
+  mv.play();
+});
+
+/* 空格键播放/暂停（未聚焦按钮时） */
+document.addEventListener('keydown', (e) => {
+  if(e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'VIDEO'){
+    e.preventDefault();
+    mv.paused ? mv.play() : mv.pause();
+  }
+});
+</script>
 </body>
 </html>
